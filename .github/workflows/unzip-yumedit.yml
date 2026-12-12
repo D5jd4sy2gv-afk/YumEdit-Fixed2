@@ -12,14 +12,16 @@ jobs:
   unzip:
     runs-on: ubuntu-latest
     steps:
+      
       - uses: actions/checkout@v4
-  with:
-    token: ${{ secrets.WORKFLOW_PAT }}
-    persist-credentials: true
+        with:
+          token: ${{ secrets.WORKFLOW_PAT }}
+          persist-credentials: true
 
       - name: Extract ZIP
         run: |
           set -e
+
           ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' -print -quit)
           test -n "$ZIP_FILE"
           mkdir -p /tmp/unpack
